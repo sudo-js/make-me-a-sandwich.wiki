@@ -2,7 +2,7 @@ A **View** is stuff you look at, to put it rather technically. Anything that has
 DOM node or tree can be represented as a `sudo.View`. The `sudo.View` Object provides a means for
 behavior to be encapsulated into an entity that intrinsically has knowlege of its [role](https://github.com/sudo-js/make-me-a-sandwich/wiki/roles), defined by you.
 
-In the master branch, jQuery is assumed to be present and is used for DOM manipulation by **View** classes.
+In the master branch, Zepto || jQuery is assumed to be present and is used for DOM manipulation by **View** classes.
 
 _NOTE: we have intentionally resisted the urge to abstract jQuery-related DOM manipulation into the sudo.View, keeping overlapping functionality at zero. This will keep the core library small and on-point_
 
