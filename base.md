@@ -14,7 +14,7 @@ From a constructor in a subclass, you will need to call the parent's constructor
 
 The parameter signature for construct should match the expected signature of the constructor being called (usually the same as the constructor function containing it). 
 
-This is the typical use-case in everyday development with the sudo.js library. Inheritance in Javascript in its current form (ES5) is rather nuanced however so there is an entire [wiki page](https://github.com/taskrabbit/sudojs/wiki/inheritance) devoted to it.
+This is the typical use-case in everyday development with the sudo.js library. Inheritance in Javascript in its current form (ES5) is rather nuanced however so there is an entire [wiki page](https://github.com/sudo-js/make-me-a-sandwich/wiki/inheritance) devoted to it.
 
 ###base(methodName[, *args])
 
@@ -44,10 +44,10 @@ Push an instance of a class object into this object's **delegates** collection (
 
 The primary interaction with a delegate is through this method, as it can perform two tasks:
 
-1. Passed only the [role](https://github.com/taskrabbit/sudojs/wiki/roles) argument, return the delegate object itself. This is synonymous to **getDelegate**.
+1. Passed only the [role](https://github.com/sudo-js/make-me-a-sandwich/wiki/roles) argument, return the delegate object itself. This is synonymous to **getDelegate**.
 2. Passed both the role and a method name existing on the delegate, return a reference to the delegate's function bound to the delegates scope
 
-Number one fetches the delegate, which can then be used. The built-in [Change Delegate](https://github.com/taskrabbit/sudojs/wiki/change-delegate) for example is a sublass of **sudo.Model**, so a **delegator** could fetch it's Change Delegate and call **get** on it by:
+Number one fetches the delegate, which can then be used. The built-in [Change Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/change-delegate) for example is a sublass of **sudo.Model**, so a **delegator** could fetch it's Change Delegate and call **get** on it by:
 
     var someFoo = this.delegate('change').get('foo');
 
@@ -65,7 +65,7 @@ Number two returns a reference to a delegate's method: Let's say you have a clas
       // continue ad nauseum
     };
 
-A class could instead utilize the built-in [Data Delegate](https://github.com/taskrabbit/sudojs/wiki/data-delegate) filter function as a target for the "success" callback and never worry about it. You would achieve in some fashion like so:
+A class could instead utilize the built-in [Data Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/data-delegate) filter function as a target for the "success" callback and never worry about it. You would achieve in some fashion like so:
 
     // in some function where you are using jQuery XHR
     $.ajax({
@@ -75,7 +75,7 @@ A class could instead utilize the built-in [Data Delegate](https://github.com/ta
       ...
     });
 
-This would transparently filter through the returned object literal and call methods on the **delegator** that you had indicated, see the [Data Delegate](https://github.com/taskrabbit/sudojs/wiki/data-delegate) page, with the values located at only the keys you were interested in (if they indeed exist).
+This would transparently filter through the returned object literal and call methods on the **delegator** that you had indicated, see the [Data Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/data-delegate) page, with the values located at only the keys you were interested in (if they indeed exist).
 
 ####removeDelegate(role)
 
