@@ -44,8 +44,9 @@ A method on the **Dataview** prototype that, when called, passes the Dataview's 
 
 ###addedToParent(parent)
 
-Called from any [container](https://github.com/sudo-js/make-me-a-sandwich/wiki/container) adding this object via **addChild**. **Dataview** simply returns `this.render()` from here.
+Called from any [container](https://github.com/sudo-js/make-me-a-sandwich/wiki/container) adding this object via **addChild**. Calls [bindEvents](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension), then simply returns `this.render()` if **autoRender** is falsy or sets `this.observer` as a callback on its own model bound to `this.render`. Returns `this`
 
 ###removeFromParent
 
-An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then removes `this.$el` from the DOM.
+An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then `unbind`s its events, removes its`.$el` from the DOM, and if
+`this.observer` is present use it to remove itself from `this.model`s list of callbacks.
