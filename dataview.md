@@ -23,7 +23,7 @@ If no **renderTarget** is present the **Dataview** assumes it is already in its 
 
 ####renderMethod
 
-Any legal jQuery [manipulation](http://api.jquery.com/category/manipulation/) method name (string). Defaults to "append" if not found.
+Any legal Zepto || jQuery 'manipulation' method name (string). Defaults to "append" if not found.
 
 ####autoRender
 
