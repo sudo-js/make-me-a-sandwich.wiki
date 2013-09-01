@@ -37,7 +37,7 @@ Some values, when **set** to a Dataview's model should not trigger an **autoRend
 
 A method on the **Dataview** prototype that, when called, passes the Dataview's model data through its template - rehydrating the innerHTML of `this.$el`. This method is called automagically from:
 
-1. This object's **addedToParent** method (which is called from any container adding this object via **addChild**) **if autoRender is falsy**.
+1. This object's **addedToParent** method (which is called from any container adding this object via `addChild`) **if autoRender is falsy**.
 2. This object's model when **set(s)** or **unset(s)** are called if **autoRender** is set to true.
 
 **render** may be manually called at any time, returns `this`.
