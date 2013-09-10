@@ -44,3 +44,4 @@ Notice that the `sudo.Model` function calls to `sudo.Base` **explicitly**. This 
 1. It clones the `sudo.Base` prototype as the prototype for `sudo.model` using `Object.create()` just like the typical inheritance pattern shown in the **Foo** example.
 2. It places Sudo.Model on **its own prototype** as the `constructor`. This allows _sublasses_ of `sudo.Model` to use the `this.construct()` convenience method (properly calling the `sudo.Model` Function as expected) but prevents the `sudo.Model` "contructor" from using it.
 
+...more soon
