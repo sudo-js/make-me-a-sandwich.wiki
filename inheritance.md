@@ -7,8 +7,8 @@ When you wish to make a subclass of an existing sudo Class Object you must do tw
 
     // the 'constructor'
     var Foo = function(el, data) {
-        // works because sudo.View used the 'sudo.inherit' method
-        this.construct(el, data);
+      // works because sudo.View used the 'sudo.inherit' method
+      this.construct(el, data);
     };
     // clone the View Class Object's prototype
     Foo.prototype = Object.create(sudo.View.prototype);
