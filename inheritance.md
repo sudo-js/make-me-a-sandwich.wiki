@@ -5,6 +5,8 @@ When you wish to make a subclass of an existing sudo Class Object you must do tw
 1. Create a "constructor" function for your new subclass
 2. Use the Object.create method to inherit the prototype of the Class Object you want
 
+For example:
+
     // the 'constructor'
     var Foo = function(el, data) {
       // works because sudo.View used the 'sudo.inherit' method
