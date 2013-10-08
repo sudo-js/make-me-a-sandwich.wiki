@@ -34,3 +34,7 @@
   1. global attribute set to false on AJAX requests (see zepto.js global AJAX property)
   2. default JSON data type enforced on both request and response during AJAX operations
 + DataView drops its `build()` step. There is a `dataview_b.js` file available for those who want it.
+
+##v0.9.7
++ `init()` method dropped.
++ `autoRenderBlacklist` always present in DataView Class (formerly only if `autoRender` === true).
