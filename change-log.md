@@ -38,3 +38,4 @@
 ##v0.9.7
 + `init()` method dropped.
 + `autoRenderBlacklist` always present in DataView Class (formerly only if `autoRender` === true).
++ `serverDataBlacklist` implemented by the persistable extension to allow view-centric data to be removed prior to data being sent to the server in a `save` type operation.
