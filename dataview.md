@@ -9,7 +9,8 @@ assumes the following about its model:
 * It contains a **[template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template)**.
 * There may be a **renderTarget**.
 * There may be a **renderMethod**. 
-* There may be an **autoRender**.
+* There may be a **renderOnAddedToParent**.
+* There may be a **renderOnModelChange**.
 
 ####template
 
@@ -37,16 +38,20 @@ Some values, when **set** to a Dataview's model should not trigger an **autoRend
 
 A method on the **Dataview** prototype that, when called, passes the Dataview's model data through its template - rehydrating the innerHTML of `this.$el`. This method is called automagically from:
 
-1. This object's **addedToParent** method (which is called from any container adding this object via `addChild`) **if autoRender is falsy**.
-2. This object's model when **set(s)** or **unset(s)** are called if **autoRender** is set to true.
+1. This object's **addedToParent** method (which is called from any container adding this object via `addChild`) **if renderOnAddedToParent is truthy**.
+2. This object's model when **set(s)** or **unset(s)** are called if **renderOnModelChange** is truthy.
 
 **render** may be manually called at any time, returns `this`.
 
 ###addedToParent(parent)
 
-Called from any [container](https://github.com/sudo-js/make-me-a-sandwich/wiki/container) adding this object via **addChild**. Calls [bindEvents](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension), then simply returns `this.render()` if **autoRender** is falsy or sets `this.observer` as a callback on its own model bound to `this.render`. Returns `this`
+Called from any [container](https://github.com/sudo-js/make-me-a-sandwich/wiki/container) adding this object via **addChild**. Calls [bindEvents](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension), then:
+  + Returns `this.render()` if **renderOnAddedToParent** is truthy 
+  + Sets `this.observer` as a callback on its own model bound to `this.render` if **renderOnModelChange** is truthy. 
+
+Returns `this`
 
 ###removeFromParent
 
 An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then `unbind`s its events, removes its`.$el` from the DOM, and if
-`this.observer` is present use it to remove itself from `this.model`s list of callbacks.
+`this.observer` is present use it to remove itself from `this.model`s list of callbacks, as well as remove said observer.
