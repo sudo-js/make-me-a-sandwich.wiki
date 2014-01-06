@@ -26,13 +26,13 @@ If no **renderTarget** is present the **Dataview** assumes it is already in its 
 
 Any legal Zepto || jQuery 'manipulation' method name (string). Defaults to "append" if not found.
 
-####autoRender
+####renderOnModelChange
 
-The **Dataview** implements the [observable extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension)  and, if **autoRender** is present (and truthy), observes its own model. Any change (a **set(s)**, **unset(s)** operation) to this class' model that is not in the **autoRenderBlacklist** will trigger a call to **render**.
+The **Dataview** implements the [observable extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension)  and, if **renderOnModelChange** is present (and truthy), observes its own model. Any change (a **set(s)**, **unset(s)** operation) to this class' model that is not in the **modelChangeBlacklist** will trigger a call to **render**.
 
-#####autoRenderBlacklist
+#####modelChangeBlacklist
 
-Some values, when **set** to a Dataview's model should not trigger an **autoRender** (even when **autorender** is set to true). These "keys" should be placed in the autoRenderBlacklist with a truthy value. Since **Dataview** implements the [listener extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension) **event** and **events** are already included in the **autoRenderBlacklist**. Place any keys here (again, with a truthy value) that should repress an **autoRender** from occuring when **set(s)** and **unset(s)** type operations are called on this Dataview's model.
+Some values, when **set** to a Dataview's model should not trigger a **render** (even when **renderOnModelChange** is set to true). These "keys" should be placed in the modelChangeBlacklist with a truthy value. Since **Dataview** implements the [listener extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension) **event** and **events** are already included in the **modelChangeBlacklist**. Place any keys here (again, with a truthy value) that should repress an **render** from occuring when **set(s)** and **unset(s)** type operations are called on this Dataview's model.
 
 ###render([change])
 
