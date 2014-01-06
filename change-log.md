@@ -37,8 +37,9 @@
 
 ##v0.9.7
 + `init()` method dropped.
-+ `autoRenderBlacklist` always present in DataView Class (formerly only if `autoRender` === true).
++ `modelChangeBlacklist` always present in DataView Class (formerly only if `renderOnModelChange` === true).
 + `serverDataBlacklist` implemented by the persistable extension to allow view-centric data to be removed prior to data being sent to the server in a `save` type operation.
 + `autoRender` removed from DataView Class. Replaced with 2 new options:
     1. `renderOnAddedToParent`: If truthy render will be called in the `addedToParent` method
     2. `renderOnModelChange`: If truthy render not called until model is changed (via a (un)set(s))
++ **NOTE** `renderOnAddedToParent` and `renderOnModelChange` are not exclusive, any combination of the two is allowed
