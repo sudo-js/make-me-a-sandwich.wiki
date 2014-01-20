@@ -14,7 +14,7 @@ Two optional arguments can be passed to a **sudo.View**:
 
 ####el
 
-The first argument becomes the DOM element residing at `view.$el`. If it is omitted, a DOM element is created outside of the DOM (a fragment), by default a 'div' (configurable via **tagName** in the second argument). This first argument, when included, should be a legal jQuery selector. This selector is passed through jQuery's `$` function and the returned value is set at `view.$el`.
+The first argument becomes the DOM element residing at `view.el`. If it is omitted, a DOM element is created outside of the DOM (a fragment), by default a 'div' (configurable via **tagName** in the second argument). This first argument, when included, should be a legal CSS selector.
 
 There is more to this first argument, see the "setEl" section below. 
 
@@ -36,7 +36,7 @@ Most of your projects view classes will be created this way, as a subclass of **
       // do stuff after calling 'super' constructor
     };
     
-    Foo.prototype = $.extend(Object.create(sudo.View.prototype), {
+    Foo.prototype = sudo.extend(Object.create(sudo.View.prototype), {
       bar: function bar() {
         // do some bar-ing
       },
@@ -47,15 +47,14 @@ Most of your projects view classes will be created this way, as a subclass of **
 
 ###setEl([el])
 
-This method is called directly from the constructor with the first argument passed (if present), but can be called manually at any time to replace this object's `$el` if you need to. The "el" argument can be:
+This method is called directly from the constructor with the first argument passed (if present), but can be called manually at any time to replace this object's `el` if you need to. The "el" argument can be:
 
-* Any legal jQuery selector
+* Any legal CSS selector
 * A "raw" DOM Element
-* An already "jquerified" DOM Element
 * Nothing
 
-In the "nothing" case (the "el" argument is falsy), an `$el` will be constructed and set at the same (`this.$el`) location as if you had passed one. In this case the **View** will inspect its model for
-a few pieces of information:
+In the "nothing" case (the "el" argument is falsy), an `el` will be constructed and set at the same (`this.el`) location as if you had passed one. In this case the **View** will inspect its model for
+a few pieces of information (if there is one):
 
 1. **tagName**. Will default to 'div' if not found. Any legal DOM **tagName** can be used.
 2. **attributes**. If found will be set on the newly created Element. Any legal attribute for a DOM Element may be used.
@@ -69,22 +68,21 @@ a few pieces of information:
         }
     });
 
-    // foo.$el => [<aside id="bar" class="baz" data-qux="vot"></aside>]
- 
-NOTE: the Element has been passed through jQuery at this point. The "raw" DOM is always available at `this.$el[0]`
+    // foo.el => <aside id="bar" class="baz" data-qux="vot"></aside>
 
 ###$(selector)
 
-Every view's **$el** is already 'jQuerified' and can be treated as such:
+If you want to find a specific element in `this.el` you can use the **View** Class `$` convenience method which scopes all DOM queries to this Class' `el`:
 
-    this.$el.on('click', '.btn', this.handleClick.bind(this));
-
-If you want to find a specific element in `this.$el` you can use the **View** Class `$` convenience method which scopes all DOM queries to this Class' `$el`:
-
-    this.$('.foo').hide();
+    this.$('.foo').classList.add('bar');
 
 The nice thing about the above statement is that any elements with a class of 'foo' _outside_ of the current
-view's `$el` would not be found. `$` is synonymous with `this.$el.find`.
+view's `el` would not be found. `$` is synonymous with `this.el.querySelector`.
+
+
+###$$(selector)
+
+The same as above but scoping a `querySelectorAll` to this view's `el`. Remember that you will get back a `nodeList` from this operation, not a single Node.
 
 ###Premier
 
@@ -99,7 +97,7 @@ Similar to the Cocoa idea of a 'first responder' is the **sudo.premier**. A **vi
 What happens then? That is up to the developer. You should override this method in your subclass to do your premier-stuff, just remember to call the 'super' method:
 
     becomePremier: function() {
-      this.$el.addClass('look-at-me');
+      this.el.classList.add('look-at-me');
       return this.base('becomePremier');
     }
 
@@ -113,26 +111,6 @@ Notice the optional 'cb' argument. It is a function that, if present, will be ca
 What happens after resignation? Again, that is up to the developer. Override this method to actually perform your resignation specific behavior. Also remember to set the correct signature for this method when overriding it as **becomePremier** will call it with a 'cb' argument.
 
     resignPremier: function(cb) {
-      this.$el.removeClass('look-at-me');
+      this.$el.classList.remove('look-at-me');
       return this.base('resignPremier', cb);
     }
-
-###init
-
-Optional method that if present, will be called from the constructor of your **View** subclass. This method is useful for Coffeescript implementations (and perhaps other pre-processors) as they do not need to write their own constructors. However, feel free to write an 'init' method if you choose and it will be called. The call comes during `this.construct(el, data)`.
-
-    var Foo = function(el, data) {
-      this.construct(el, data); // init called from the super if found
-    };
-    
-    Foo.prototype = $.extend(Object.create(sudo.View.prototype), {
-      bar: function bar() {
-        // do some bar-ing
-      },
-      baz: function baz(qux) {
-        // do some baz-ing with qux
-      },
-      init: function init() {
-        // do some initializing...
-      }
-    });
