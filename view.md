@@ -70,7 +70,7 @@ a few pieces of information (if there is one):
 
 If you want to find a specific element in `this.el` you can use the **View** Class `$` convenience method which scopes all DOM queries to this Class' `el`:
 
-    this.$('.foo').classList.add('bar');
+    this.$('.foo').getAttribute('data-bar');
 
 The nice thing about the above statement is that any elements with a class of 'foo' _outside_ of the current
 view's `el` would not be found. `$` is synonymous with `this.el.querySelector`.
@@ -107,6 +107,6 @@ Notice the optional 'cb' argument. It is a function that, if present, will be ca
 What happens after resignation? Again, that is up to the developer. Override this method to actually perform your resignation specific behavior. Also remember to set the correct signature for this method when overriding it as **becomePremier** will call it with a 'cb' argument.
 
     resignPremier: function(cb) {
-      this.$el.classList.remove('look-at-me');
+      this.el.classList.remove('look-at-me');
       return this.base('resignPremier', cb);
     }
