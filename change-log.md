@@ -43,3 +43,7 @@
     1. `renderOnAddedToParent`: If truthy render will be called in the `addedToParent` method
     2. `renderOnModelChange`: If truthy render not called until model is changed (via a (un)set(s))
 + **NOTE** `renderOnAddedToParent` and `renderOnModelChange` are not exclusive, any combination of the two is allowed
+
+##v0.9.8
++ Default branch switched to `native` (most|all future dev will happen here)
++ `extras/addOns` placed into the default build file (debug/sudo.js) 
