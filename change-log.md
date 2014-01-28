@@ -45,6 +45,6 @@
 + **NOTE** `renderOnAddedToParent` and `renderOnModelChange` are not exclusive, any combination of the two is allowed
 
 ##v0.9.8
-+ Default branch switched to `native` (most|all future dev will happen here)
++ Default branch switched to `native` (future dev will happen here)
 + Static.js added to the lib directory to be used as a dependency for native branch
 + `extras/addOns` placed into the default build file (debug/sudo.js) 
