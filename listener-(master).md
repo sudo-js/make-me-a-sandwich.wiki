@@ -28,11 +28,11 @@ model. The format of each 'event hash' should be:
 
 ####name
 
-A Zepto compatible event name. 
+A DOM compatible event name. 
 
 ####sel
 
-If present will instruct jQuery to delegate this event to the given 'selector'.
+If present will instruct [Cash](https://github.com/sudo-js/cash) to delegate this event to the given 'selector'.
 
 ####data
 
@@ -42,7 +42,7 @@ This will be directly placed into the Event passed to 'someFunction', available 
       console.log(event.data.foo); // => 'bar'
     }
 
-Very useful in situation where you want to bind a jQuery event handler to a **View**
+Very useful in situation where you want to bind an event handler to a **View**
 object's **send** function (for example) and you need to specify a **sendMethod**:
 
     {
@@ -62,4 +62,4 @@ it will be bound (scope is `this` object) as the event handler for the given eve
 
 ###unbindEvents
 
-Instruct Zepto/jQuery to unbind the event(s) located in this Object's model.
+Instruct **cash** to unbind the event(s) located in this Object's model.
