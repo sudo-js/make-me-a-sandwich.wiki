@@ -1,5 +1,3 @@
-##For the version of sudo.js using Zepto/jquery/*
-
 The **listener extension** allows a **[View](https://github.com/sudo-js/make-me-a-sandwich/wiki/view)** type Class to declare any/all of its event listeners via a hash (or collection of hashes) and have them be bound automagically. As with all **extension** objects you must extend your class 
 with it, perhaps in the constructor of a subclass:
 
