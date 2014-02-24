@@ -32,7 +32,7 @@ Most of your projects view classes will be created this way, as a subclass of **
       // do stuff after calling 'super' constructor
     };
     
-    Foo.prototype = sudo.extend(Object.create(sudo.View.prototype), {
+    Foo.prototype = $.extend(Object.create(sudo.View.prototype), {
       bar: function bar() {
         // do some bar-ing
       },
