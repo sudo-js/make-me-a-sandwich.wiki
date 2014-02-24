@@ -66,17 +66,17 @@ a few pieces of information (if there is one):
 
     // foo.el => <aside id="bar" class="baz" data-qux="vot"></aside>
 
-###$(selector)
+###qs(selector)
 
-If you want to find a specific element in `this.el` you can use the **View** Class `$` convenience method which scopes all DOM queries to this Class' `el`:
+If you want to find a specific element in `this.el` you can use the **View** Class `qs` convenience method which scopes all DOM `querySelector` queries to this Class' `el`:
 
-    this.$('.foo').getAttribute('data-bar');
+    this.qs('.foo').getAttribute('data-bar');
 
 The nice thing about the above statement is that any elements with a class of 'foo' _outside_ of the current
-view's `el` would not be found. `$` is synonymous with `this.el.querySelector`.
+view's `el` would not be found. `qs` is synonymous with `this.el.querySelector`.
 
 
-###$$(selector)
+###qsa(selector)
 
 The same as above but scoping a `querySelectorAll` to this view's `el`. Remember that you will get back a `nodeList` from this operation, not a single Node.
 
