@@ -53,9 +53,9 @@ Number one fetches the delegate, which can then be used. The built-in [Change De
 
 This isn't that common of a use case as delegates, as you will see, are meant to function automagically once instantiated.
 
-Number two returns a reference to a delegate's method: Let's say you have a class that expects to receive a large object literal, as its the "success" callback to an "$.ajax" call, and has to inspect it for certain key:value pairs and do stuff with said values. Many times this sort of common situation is riddled with ugly code like this:
+Number two returns a reference to a delegate's method: Let's say you have a class that expects to receive a large object literal, as its the "success" callback to an AJAX call, and has to inspect it for certain key:value pairs and do stuff with said values. Many times this sort of common situation is riddled with ugly code like this:
 
-    ajaxSuccessFunction(data) {
+    ajaxOnloadFunction(data) {
       if(data && data.foo) {
         this.doWithFoo(data.foo);
       }
@@ -65,13 +65,13 @@ Number two returns a reference to a delegate's method: Let's say you have a clas
       // continue ad nauseum
     };
 
-A class could instead utilize the built-in [Data Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/data-delegate) filter function as a target for the "success" callback and never worry about it. You would achieve in some fashion like so:
+A class could instead utilize the built-in [Data Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/data-delegate) filter function as a target for the "onload" callback and never worry about it. You would achieve in some fashion like so:
 
     // in some function where you are using jQuery XHR
-    $.ajax({
+    $.getXhr({
       ...
-      dataType: 'json',
-      success: this.delegate('data', 'filter),
+      contentType: 'json',
+      onload: this.delegate('data', 'filter),
       ...
     });
 
