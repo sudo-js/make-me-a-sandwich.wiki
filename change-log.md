@@ -45,6 +45,6 @@
 + **NOTE** `renderOnAddedToParent` and `renderOnModelChange` are not exclusive, any combination of the two is allowed
 
 ##v0.9.8
-+ Default branch switched to `native` (future dev will happen here)
++ Cash.js added to the lib as the default DOM library for the master branch
 + Static.js added to the lib directory to be used as a dependency for native branch
-+ `extras/addOns` placed into the default build file (debug/sudo.js) 
++ View class no longer sets `this.$` and `this.$el` as cash does not return new instances. `this.qs` and `this.qsa` are instead the favored way to search (scoped to `this.el`).
