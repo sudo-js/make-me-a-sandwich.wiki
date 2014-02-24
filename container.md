@@ -100,7 +100,7 @@ be simply passed to the **sendTarget** when found.
   2. Use the first argument passed to **send** if it is a string
   3. If the first argument is an object:
     1. Look for a **sendMethod**
-    2. Look for a data.sendMethod (this works for jQuery event.data)
+    2. Look for a data.sendMethod (this works for custom event.data)
 
 2. **sendTarget** is found next by:
   1. Class inspects its model for **sendTarget**
