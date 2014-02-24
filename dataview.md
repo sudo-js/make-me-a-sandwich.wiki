@@ -14,17 +14,17 @@ assumes the following about its model:
 
 ####template
 
-Dataviews hydrate the 'innerHTML' of `this.$el` by passing their model's 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's model can either be in string form, or already 'compiled' into a function.
+Dataviews hydrate the 'innerHTML' of `this.el` by passing their model's 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's model can either be in string form, or already 'compiled' into a function.
 
 ####renderTarget
 
-Any argument suitable for al ["el"](https://github.com/sudo-js/make-me-a-sandwich/wiki/view) is acceptable (see **setEl**). On **render**, If a **renderTarget** is found the **Dataview** injects its **$el** there via its **renderMethod**. This will happen only once as the **Dataview** then deletes the **renderTarget** from its model. If during its lifecycle the **Dataview** is removed from the **renderTarget** (or a new target is desired) simply set a **renderTarget** into the Dataview's model and it will place itself there on the next call to **render**.
+Any argument suitable for al ["el"](https://github.com/sudo-js/make-me-a-sandwich/wiki/view) is acceptable (see **setEl**). On **render**, If a **renderTarget** is found the **Dataview** injects its **el** there via its **renderMethod**. This will happen only once as the **Dataview** then deletes the **renderTarget** from its model. If during its lifecycle the **Dataview** is removed from the **renderTarget** (or a new target is desired) simply set a **renderTarget** into the Dataview's model and it will place itself there on the next call to **render**.
 
 If no **renderTarget** is present the **Dataview** assumes it is already in its intended location. 
 
 ####renderMethod
 
-Any legal Zepto || jQuery 'manipulation' method name (string). Defaults to "append" if not found.
+Any legal DOM 'manipulation' method name (string). Defaults to "appendChild" if not found.
 
 ####renderOnModelChange
 
@@ -36,7 +36,7 @@ Some values, when **set** to a Dataview's model should not trigger a **render** 
 
 ###render([change])
 
-A method on the **Dataview** prototype that, when called, passes the Dataview's model data through its template - rehydrating the innerHTML of `this.$el`. This method is called automagically from:
+A method on the **Dataview** prototype that, when called, passes the Dataview's model data through its template - rehydrating the innerHTML of `this.el`. This method is called automagically from:
 
 1. This object's **addedToParent** method (which is called from any container adding this object via `addChild`) **if renderOnAddedToParent is truthy**.
 2. This object's model when **set(s)** or **unset(s)** are called if **renderOnModelChange** is truthy.
@@ -53,5 +53,5 @@ Returns `this`
 
 ###removeFromParent
 
-An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then `unbind`s its events, removes its`.$el` from the DOM, and if
+An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then `unbind`s its events, removes its`el` from the DOM, and if
 `this.observer` is present use it to remove itself from `this.model`s list of callbacks, as well as remove said observer.
