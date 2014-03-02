@@ -47,13 +47,11 @@ The primary interaction with a delegate is through this method, as it can perfor
 1. Passed only the [role](https://github.com/sudo-js/make-me-a-sandwich/wiki/roles) argument, return the delegate object itself. This is synonymous to **getDelegate**.
 2. Passed both the role and a method name existing on the delegate, return a reference to the delegate's function bound to the delegates scope
 
-Number one fetches the delegate, which can then be used. The built-in [Change Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/change-delegate) for example is a sublass of **sudo.Model**, so a **delegator** could fetch it's Change Delegate and call **get** on it by:
+Number one fetches the delegate, which can then be used. The built-in [Change Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/change-delegate) for example is a sublass of **sudo.Model**, so a **delegator** could fetch it's Change Delegate and call **addFilter** on it by:
 
-    var someFoo = this.delegate('change').get('foo');
+    var someFoo = this.delegate('change').addFilter('foo', 'handleFoo');
 
-This isn't that common of a use case as delegates, as you will see, are meant to function automagically once instantiated.
-
-Number two returns a reference to a delegate's method: Let's say you have a class that expects to receive a large object literal, as its the "success" callback to an AJAX call, and has to inspect it for certain key:value pairs and do stuff with said values. Many times this sort of common situation is riddled with ugly code like this:
+Number two returns a reference to a delegate's method: Let's say you have a class that expects to receive a large object literal, as its the "onload" callback to an XHR call, and has to inspect it for certain key:value pairs and do stuff with said values. Many times this sort of common situation is riddled with ugly code like this:
 
     ajaxOnloadFunction(data) {
       if(data && data.foo) {
@@ -67,7 +65,7 @@ Number two returns a reference to a delegate's method: Let's say you have a clas
 
 A class could instead utilize the built-in [Data Delegate](https://github.com/sudo-js/make-me-a-sandwich/wiki/data-delegate) filter function as a target for the "onload" callback and never worry about it. You would achieve in some fashion like so:
 
-    // in some function where you are using jQuery XHR
+    // in some function where you are using an XHR
     $.getXhr({
       ...
       contentType: 'json',
