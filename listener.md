@@ -15,16 +15,16 @@ in can happen from anywhere at anytime.
 ###bindEvents
 
 Expects that this object has an 'event' hash or an 'events' array (of hashes) in its
-model. The format of each 'event hash' should be:
+data hash (this.data). The format of each 'event hash' should be:
 
     {
-      name: 'eventName',
+      on: 'eventName',
       sel: 'someSelector', // optional
       data: {foo: 'bar'}, // optional
       fn: 'someFunction'
     }
 
-####name
+####on
 
 A DOM compatible event name. 
 
@@ -44,7 +44,7 @@ Very useful in situation where you want to bind an event handler to a **View**
 object's **send** function (for example) and you need to specify a **sendMethod**:
 
     {
-      name: 'click',
+      on: 'click',
       sel: 'btn.foo',
       data: {sendMethod: 'handleFooClick'},
       fn: 'send'
@@ -56,8 +56,8 @@ to a method named 'handleFooClick' on its parent (or parent's parent etc...).
 ####fn
 
 Passed as a string, a method by this name is expected to exist on `this`. When found
-it will be bound (scope is `this` object) as the event handler for the given event **name**.
+it will be bound (scope is `this` object) as the event handler for the given event **on**.
 
 ###unbindEvents
 
-Instruct **cash** to unbind the event(s) located in this Object's model.
+Instruct **cash** to unbind the event(s) located in this Object's data hash.
