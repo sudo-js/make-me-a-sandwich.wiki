@@ -63,7 +63,7 @@ a few pieces of information (if there is one):
         }
     });
 
-    // foo.el => <aside id="bar" class="baz" data-qux="vot"></aside>
+`foo.el` would then be an aside tag with at id of "bar", a class of "baz", and a data-qux of "vot".
 
 ###qs(selector)
 
