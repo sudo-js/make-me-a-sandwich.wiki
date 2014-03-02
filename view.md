@@ -18,9 +18,8 @@ There is more to this first argument, see the "setEl" section below.
 
 The second argument can be:
 
-1. An object literal that will become the initial state of this view's model.
-2. A reference to an already instantiated Model Class.
-3. Nothing. No model for this **View**
+1. An object literal that will be set at `this.data`.
+3. Nothing. No `this.data` for this **View**
 
 ###Subclassing View
 
@@ -49,7 +48,7 @@ This method is called directly from the constructor with the first argument pass
 * A "raw" DOM Element
 * Nothing
 
-In the "nothing" case (the "el" argument is falsy), an `el` will be constructed and set at the same (`this.el`) location as if you had passed one. In this case the **View** will inspect its model for
+In the "nothing" case (the "el" argument is falsy), an `el` will be constructed and set at the same (`this.el`) location as if you had passed one. In this case the **View** will inspect `this.data` for
 a few pieces of information (if there is one):
 
 1. **tagName**. Will default to 'div' if not found. Any legal DOM **tagName** can be used.
@@ -79,34 +78,3 @@ view's `el` would not be found. `qs` is synonymous with `this.el.querySelector`.
 ###qsa(selector)
 
 The same as above but scoping a `querySelectorAll` to this view's `el`. Remember that you will get back a `nodeList` from this operation, not a single Node.
-
-###Premier
-
-Similar to the Cocoa idea of a 'first responder' is the **sudo.premier**. A **view** declaring itself to be the premier is guaranteed to be the only premier at that given time. The two methods exposed by a **view** for premiership are:
-
-####becomePremier
-
-1. tell an existing premier, if it exists, to resign
-2. set `this.isPremier` to true
-3. set **sudo.premier** to `this`
-
-What happens then? That is up to the developer. You should override this method in your subclass to do your premier-stuff, just remember to call the 'super' method:
-
-    becomePremier: function() {
-      this.el.classList.add('look-at-me');
-      return this.base('becomePremier');
-    }
-
-####resignPremier([cb])
-
-1. set `this.isPremier` to false
-2. If the **sudo.Premier** is this **View**, set **sudo.premier** to null.
-
-Notice the optional 'cb' argument. It is a function that, if present, will be called after the above 2 steps. This is done internally as **becomePremier** actually calls **resignPremier** passing it a function to call when doing so. Why? This allows developers to know that any given **View** Object may set itself to **premier** status if asked, but will not do so until any pre-existing **premier** has actually resigned.
-
-What happens after resignation? Again, that is up to the developer. Override this method to actually perform your resignation specific behavior. Also remember to set the correct signature for this method when overriding it as **becomePremier** will call it with a 'cb' argument.
-
-    resignPremier: function(cb) {
-      this.el.classList.remove('look-at-me');
-      return this.base('resignPremier', cb);
-    }
