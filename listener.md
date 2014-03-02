@@ -1,4 +1,4 @@
-The **listener extension** allows a **[View](https://github.com/sudo-js/make-me-a-sandwich/wiki/view)** type Class to declare any/all of its event listeners via a hash (or collection of hashes) and have them be bound automagically. As with all **extension** objects you must extend your class 
+The **listener extension** allows a **[View](https://github.com/sudo-js/make-me-a-sandwich/wiki/view)** type Class to declare any/all of its event listeners via a hash (or collection of hashes) and have them be bound automagically. **NOTE**: All events bound with the listener extension are bound to the View's `el`. They can be delegated however. As with all **extension** objects you must extend your class 
 with it, perhaps in the constructor of a subclass:
 
     var Foo = function(el, data) {
