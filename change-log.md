@@ -48,3 +48,8 @@
 + Cash.js added to the lib as the default DOM library for the master branch
 + Static.js added to the lib directory to be used as a dependency for native branch
 + View class no longer sets `this.$` and `this.$el` as cash does not return new instances. `this.qs` and `this.qsa` are instead the favored way to search (scoped to `this.el`).
+
+##v0.9.9
++ View class (and DataView subclass) will not create a **Model** with the passed in **data** argument if passed one. The View will simply set the hash as `this.data`. **View** classes no longer accept a **model** instance as the **data** argument as well.
++ **sudo.premier**, **View.becomePremier** and **View.resignPremier** all removed.
++ Minor refactoring all around to reduce footprint.
