@@ -1,4 +1,4 @@
-A **Change Delegate** is an object, inheriting from [sudo.Model](https://github.com/sudo-js/make-me-a-sandwich/wiki/model), that removes the need for the boilerplate code normally associated with handling the [changeRecord](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension) objects returned from an observed **Model**. 
+A **Change Delegate** is an object, inheriting from [sudo.Base](https://github.com/sudo-js/make-me-a-sandwich/wiki/base), that removes the need for the boilerplate code normally associated with handling the [changeRecord](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension) objects returned from an observed **Model**. 
 
 ###filter(changeRecord)
 
@@ -13,7 +13,7 @@ The lone method exposed by a **Change Delegate**, **filter** is intended to be b
 
 ###filters
 
-A hash of key:value pairs expected to be accessible by the **delegate** via `this.get('filters')`. The format of the object should be:
+A hash of key:value pairs expected to be accessible by the **delegate** at `this.data.filters`. Remember, any arg passed to the delegate's constructor will be set as `this.data`. The format of the object should be:
 
     {
       foo: 'bar',
