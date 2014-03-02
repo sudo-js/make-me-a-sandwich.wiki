@@ -96,31 +96,31 @@ Only the first argument passed to **send** will be inspected for information. Al
 be simply passed to the **sendTarget** when found.
 
 1. **sendMethod** must be located first. The Class calling send will:
-  1. Check its model for a **sendMethod**
+  1. Check its data hash for a **sendMethod**
   2. Use the first argument passed to **send** if it is a string
   3. If the first argument is an object:
     1. Look for a **sendMethod**
     2. Look for a data.sendMethod (this works for custom event.data)
 
 2. **sendTarget** is found next by:
-  1. Class inspects its model for **sendTarget**
+  1. Class inspects its data hash for **sendTarget**
   2. Class will use the **bubble** method
 
 Once both are located `sendTarget.sendmethod(sender, ...)` is called. Note: the scope
 of the method called will be bound to the object that owns it (the **sendTarget**).
 
 While you do not (and usually will not need to) explicitly state sendTargets or sendmethods
-in a **child** (via its model), you can if you choose.
+in a **child** (via its data hash), you can if you choose.
 
 #####Explicit sendTarget and sendTarget
 
 You can always explicitly state both the **sendTarget** and **sendMethod** in a child's
-model and they will take precedence, negating the need to send them via arguments. You could
+data hash and they will take precedence, negating the need to send them via arguments. You could
 then simply:
 
     this.send();
 
 #####Explicit sendTarget
 
-If only a **sendTarget** is placed in the model, the send method will find the **sendMethod** in
+If only a **sendTarget** is placed in the data hash, the send method will find the **sendMethod** in
 the arguments (string or in a data object).
