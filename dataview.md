@@ -1,10 +1,7 @@
 Unlike the base **[View](https://github.com/sudo-js/make-me-a-sandwich/wiki/view)** class it comes from, the **Dataview** Object has some strong opinions about how it is used by observing some conventions.
 
-###A Model
-
-**View** Objects in **sudo.js** do not necessarily have a [Model](https://github.com/sudo-js/make-me-a-sandwich/wiki/model), but a **Dataview** must.
-As usual, it can be unique to this particular Class or shared. The **Dataview** itself 
-assumes the following about its model:
+###Data
+As usual per View classes there can be a data hash passed to a **DataView** as the 2nd argument in the constructor. The **Dataview** itself assumes the following about its data hash:
 
 * It contains a **[template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template)**.
 * There may be a **renderTarget**.
@@ -14,7 +11,11 @@ assumes the following about its model:
 
 ####template
 
-Dataviews hydrate the 'innerHTML' of `this.el` by passing their model's 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's model can either be in string form, or already 'compiled' into a function.
+Dataviews hydrate the 'innerHTML' of `this.el` one of two ways:
+
+1. By passing their 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's model can either be in string form, or already 'compiled' into a function.
+
+2. By being passed a **change Record** from an observed model. If the change argument is truthy in the render method (the only argument checked for) this will take precedence over the preceeding strategy (this.data will not be used, change.object will).
 
 ####renderTarget
 
@@ -28,15 +29,11 @@ Any legal DOM 'manipulation' method name (string). Defaults to "appendChild" if 
 
 ####renderOnModelChange
 
-The **Dataview** implements the [observable extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension)  and, if **renderOnModelChange** is present (and truthy), observes its own model. Any change (a **set(s)**, **unset(s)** operation) to this class' model that is not in the **modelChangeBlacklist** will trigger a call to **render**.
-
-#####modelChangeBlacklist
-
-Some values, when **set** to a Dataview's model should not trigger a **render** (even when **renderOnModelChange** is set to true). These "keys" should be placed in the modelChangeBlacklist with a truthy value. Since **Dataview** implements the [listener extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/listener-extension) **event** and **events** are already included in the **modelChangeBlacklist**. Place any keys here (again, with a truthy value) that should repress an **render** from occuring when **set(s)** and **unset(s)** type operations are called on this Dataview's model.
+The **Dataview** implements the [observable extension](https://github.com/sudo-js/make-me-a-sandwich/wiki/observable-extension)  and, if **renderOnModelChange** is present (and truthy), observes the model it expects to be at this.data.model (the 'model' prop was present in the initial hash passed to the DataView). Any change (a **set(s)**, **unset(s)** operation) to this model will trigger a call to **render**.
 
 ###render([change])
 
-A method on the **Dataview** prototype that, when called, passes the Dataview's model data through its template - rehydrating the innerHTML of `this.el`. This method is called automagically from:
+A method on the **Dataview** prototype that, when called, passes the Dataview's data hash (or change.object) through its template - rehydrating the innerHTML of `this.el`. This method is called automagically from:
 
 1. This object's **addedToParent** method (which is called from any container adding this object via `addChild`) **if renderOnAddedToParent is truthy**.
 2. This object's model when **set(s)** or **unset(s)** are called if **renderOnModelChange** is truthy.
