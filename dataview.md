@@ -11,13 +11,11 @@ As usual per View classes there can be a data hash passed to a **DataView** as t
 
 ####template
 
-Dataviews hydrate the 'innerHTML' of `this.el` one of three ways:
+Dataviews hydrate the 'innerHTML' of `this.el` one of two ways:
 
-1. By being passed a **change Record** from an observed model. If the change argument is truthy in the render method (the only argument checked for) this will take precedence over the others (see below). The `change.object` is passed to the compiled template
+1. By being passed a **change Record** from an observed model. If the change argument is truthy in the render method (the only argument checked for) this will take precedence over `this.data` (see below). The `change.object` is passed to the compiled template
 
-2. By passing the data in a model saved at `this.data.model` to it's compiled template. This would happen if a `model` prop was on the data hash passed to the DataView at construction. This will be checked for if the change argument is not passed to `render`.
-
-3. By passing their 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's model can either be in string form, or already 'compiled' into a function.
+2. By passing their 'data' hash to their [template](https://github.com/sudo-js/make-me-a-sandwich/wiki/template). The **template** value located in this Dataview's data hash can either be in string form, or already 'compiled' into a function.
 
 ####renderTarget
 
