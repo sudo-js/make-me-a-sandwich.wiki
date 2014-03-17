@@ -52,10 +52,10 @@ _Note: No adjustment to DOM elements are performed on sudo.View type
 parent containers or children when adding and removing. Override methods 
 and use the provided base() functionality if needed_.
 
-###removeFromParent
+###removedFromParent(parent)
 
-Instruct a **child** to remove itself from its **parent container**. A 
-convenience method synonymous to `child.parent.removeChild(child)`.
+If present on a child being removed will be called by the parent with the parent
+sending itself as the argument.
 
 ###bubble
 
