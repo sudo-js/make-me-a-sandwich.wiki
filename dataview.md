@@ -48,7 +48,6 @@ Called from any [container](https://github.com/sudo-js/make-me-a-sandwich/wiki/c
 
 Returns `this`
 
-###removeFromParent
+###removedFromParent
 
-An overridden version of the method of the same name on the **View** prototype. The **Dataview** implementation calls to the "super" then `unbind`s its events, removes its`el` from the DOM, and if
-`this.observer` is present use it to remove itself from `this.model`s list of callbacks, as well as remove said observer.
+The **Dataview** implementation of this method `unbind`s its events, removes its`el` from the DOM, and if `this.observer` is present use it to remove itself from `this.model`s list of callbacks, as well as remove said observer.
