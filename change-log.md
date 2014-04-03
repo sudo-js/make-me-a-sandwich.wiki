@@ -52,4 +52,6 @@
 ##v0.9.9
 + View class (and DataView subclass) will not create a **Model** with the passed in **data** argument if passed one. The View will simply set the hash as `this.data`. **View** classes no longer accept a **model** instance as the **data** argument as well.
 + **sudo.premier**, **View.becomePremier** and **View.resignPremier** all removed.
++ **DataView** removed from default build
++ **data Delegate** removed from default build
 + Minor refactoring all around to reduce footprint.
