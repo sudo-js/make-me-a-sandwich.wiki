@@ -8,7 +8,8 @@ The lone method exposed by a **Change Delegate**, **filter** is intended to be b
       type: changeRecord.type,
       name: changeRecord.name,
       value: changeRecord.object[changeRecord.(name | path)],
-      oldValue: changeRecord.oldValue
+      oldValue: changeRecord.oldValue,
+      object: changeRecord.object
     }
 
 ###filters
