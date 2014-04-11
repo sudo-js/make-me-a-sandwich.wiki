@@ -55,3 +55,4 @@
 + **DataView** removed from default build
 + **data Delegate** removed from default build
 + Minor refactoring all around to reduce footprint.
++ Default template delimiters changed to `[% %]`
