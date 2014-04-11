@@ -56,3 +56,4 @@
 + **data Delegate** removed from default build
 + Minor refactoring all around to reduce footprint.
 + Default template delimiters changed to `[% %]`
++ `removeFromParent` changed to `removedFromParent` to be consistent with `addedToParent`
