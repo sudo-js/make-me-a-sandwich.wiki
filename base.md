@@ -4,9 +4,9 @@ All sudo.js library objects inherit from the **Base** class, giving them a uniqu
 
 A **delegate** is a specialized class object designed to do a very specific task for a **delegator**. A **delegate** is a Class unto itself, thus in encapsulates some logic you just don't want to live in the **delegator**. Think of it this way:
 
-*Subclassing = `is_a`
-*extending (mixing in) = `has_a`
-*delegation = `im_not_doin_that_you_are` 
+* Subclassing = `is_a`
+* extending (mixing in) = `has_a`
+* delegation = `im_not_doin_that_you_are` 
 
 Any sudo class object can utilize delegates (be a delegator), and any sudo class type (or a "plain old Javascript" object for that matter) can be a delegate. Delegates, like extensions, exist to prevent unnecessary subclassing, to extend the usefulness of already existing objects. The primary advantage that delegates have over extensions is that they have their own unique constructors (extension objects do not).
 
