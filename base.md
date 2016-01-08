@@ -6,7 +6,7 @@ A **delegate** is a specialized class object designed to do a very specific task
 
 * Subclassing = `is_a`
 * extending (mixing in) = `has_a`
-* delegation = `im_not_doin_that_you_are` 
+* delegation = `to_hell_with_that_you_do_it` 
 
 Any sudo class object can utilize delegates (be a delegator), and any sudo class type (or a "plain old Javascript" object for that matter) can be a delegate. Delegates, like extensions, exist to prevent unnecessary subclassing, to extend the usefulness of already existing objects. The primary advantage that delegates have over extensions is that they have their own unique constructors (extension objects do not).
 
