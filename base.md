@@ -1,40 +1,14 @@
-All sudo.js library objects inherit from the **Base** class, giving them a unique id (`this.uid`), the ability to utilize **delegates**, plus the **construct** and **base** convenience methods. While the **uid**, a simple integer, needs no further explanation, the others mentioned warrant a deeper dive.
-
-###construct([el,] [data])
-
-From a constructor in a subclass, you will need to call the parent's constructor at some point. As most of your applications Javascript class objects will be a subclass of a sudo.js class, the convenience method, **construct**, is available to use in your own object's constructor to mitigate the need to find the current object's prototype's constructor manually. Illustrated in code using a **sudo.View** subclass as an example:
-
-    var Foo = function(el, data) {
-      // without the construct method you would have to:
-      object.getPrototypeOf(this).constructor.apply(this, arguments);
-      // instead you can:
-      this.construct(el, data);
-    };
-    Foo.prototype = Object.create(sudo.View.prototype);
-
-The parameter signature for construct should match the expected signature of the constructor being called (usually the same as the constructor function containing it). 
-
-This is the typical use-case in everyday development with the sudo.js library. Inheritance in Javascript in its current form (ES5) is rather nuanced however so there is an entire [wiki page](https://github.com/sudo-js/make-me-a-sandwich/wiki/inheritance) devoted to it.
-
-###base(methodName[, *args])
-
-This is another variation of a _super_ type functionality, similar to **construct**, but for locating and calling methods on the current object's prototype chain after you have overridden them. Let's say you have subclassed the sudo.Model class and want override the **set** method so you can log the key to the console:
-
-    var Foo = function(data) {
-      this.construct(data);
-    };
-
-    Foo.prototype = Object.create(sudo.Model.prototype);
-
-    Foo.prototype.set = function set(key, value) {
-      console.log(key);
-      // call the 'super' function
-      this.base('set', key, value);
-    };
+All sudo.js library objects inherit from the **Base** class, giving them a unique id (`this.uid`) and the ability to utilize **delegates**. While the **uid**, a simple integer, needs no further explanation, delegation warrants a deeper dive.
 
 ###Delegates
 
-A **delegate** is a specialized class object designed to do a very specific task for a **delegator**. Any sudo class object can utilize delegates (be a delegator), and any sudo class type (or a "plain old Javascript" object for that matter) can be a delegate. Delegates, like extensions, exist to prevent unnecessary subclassing, to extend the usefulness of already existing objects. The primary advantage that delegates have over extensions is that they have their own unique constructors (extension objects do not).
+A **delegate** is a specialized class object designed to do a very specific task for a **delegator**. A **delegate** is a Class unto itself, thus in encapsulates some logic you just don't want to live in the **delegator**. Think of it this way:
+
+*Subclassing = `is_a`
+*extending (mixing in) = `has_a`
+*delegation = `im_not_doin_that_you_are` 
+
+Any sudo class object can utilize delegates (be a delegator), and any sudo class type (or a "plain old Javascript" object for that matter) can be a delegate. Delegates, like extensions, exist to prevent unnecessary subclassing, to extend the usefulness of already existing objects. The primary advantage that delegates have over extensions is that they have their own unique constructors (extension objects do not).
 
 ####addDelegate(classObject)
 
